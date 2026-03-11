@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CyberShield Teen</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:20px;
+font-size:22px;
+}
+
+button{
+display:block;
+margin:12px auto;
+padding:15px;
+width:240px;
+font-size:16px;
+border:none;
+border-radius:12px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+input{
+padding:10px;
+width:260px;
+border-radius:8px;
+border:none;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+margin:10px;
+border-radius:10px;
+}
+
+#content{
+padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+🛡️ CyberShield Teen
+<div style="font-size:14px">#КиберПраво</div>
+</header>
+
+<button onclick="showCheck()">🔎 Проверить сообщение</button>
+<button onclick="showScams()">⚠️ Виды мошенничества</button>
+<button onclick="showTest()">🧠 Тест</button>
+<button onclick="showHelp()">🆘 Что делать</button>
+
+<div id="content"></div>
+
+<script>
+
+function showCheck(){
+document.getElementById("content").innerHTML =
+"<h2>Проверка сообщения</h2>" +
+"<input id='msg' placeholder='Вставь сообщение'>" +
+"<br><br>" +
+"<button onclick='checkMsg()'>Проверить</button>" +
+"<p id='result'></p>";
+}
+
+function checkMsg(){
+
+let text = document.getElementById("msg").value.toLowerCase();
+
+if(
+text.includes("код") ||
+text.includes("пароль") ||
+text.includes("срочно") ||
+text.includes("деньги") ||
+text.includes("переведи")
+){
+document.getElementById("result").innerHTML = "⚠️ Похоже на мошенничество!";
+}else{
+document.getElementById("result").innerHTML = "✅ Сообщение выглядит безопасным.";
+}
+
+}
+
+function showScams(){
+
+document.getElementById("content").innerHTML =
+"<h2>Виды мошенничества</h2>" +
+"<div class='card'>📞 Звонок из банка — просят код</div>" +
+"<div class='card'>🎁 Фейковый выигрыш</div>" +
+"<div class='card'>🎮 Скам в играх</div>" +
+"<div class='card'>💬 Сообщение от 'друга'</div>";
+
+}
+
+function showTest(){
+
+document.getElementById("content").innerHTML =
+"<h2>Тест</h2>" +
+"<p>Незнакомец просит код из SMS</p>" +
+"<button onclick='wrong()'>Отправить</button>" +
+"<button onclick='right()'>Игнорировать</button>" +
+"<button onclick='right()'>Рассказать родителям</button>" +
+"<p id='testResult'></p>";
+
+}
+
+function right(){
+document.getElementById("testResult").innerHTML = "✅ Правильно! Никогда не отправляй код.";
+}
+
+function wrong(){
+document.getElementById("testResult").innerHTML = "❌ Нельзя отправлять коды из SMS.";
+}
+
+function showHelp(){
+
+document.getElementById("content").innerHTML =
+"<h2>Что делать если пытаются обмануть</h2>" +
+"<div class='card'>1. Не отправляй коды</div>" +
+"<div class='card'>2. Не переводи деньги</div>" +
+"<div class='card'>3. Проверь номер</div>" +
+"<div class='card'>4. Расскажи родителям</div>" +
+"<div class='card'>5. Свяжись с банком</div>";
+
+}
+
+</script>
+
+</body>
+</html>
